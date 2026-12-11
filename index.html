@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aplikasi KKG dan KKKS Tambusai Utara: jadwal, materi, data, dokumentasi, dan laporan kegiatan.">
+  <title>KKG &amp; KKKS Tambusai Utara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=1.0.0">
+</head>
+<body>
+
+  <!-- Halaman masuk -->
+  <main id="login" class="login-wrap" hidden>
+    <section class="login-card card">
+      <div class="logo logo-besar" aria-hidden="true">KKG</div>
+      <h1>KKG &amp; KKKS</h1>
+      <p class="muted">Kelompok Kerja Guru &amp; Kepala Sekolah<br>Tambusai Utara</p>
+      <div id="gsi-btn" class="gsi-btn"></div>
+      <p class="caption" id="login-msg" role="status"></p>
+      <p class="caption">Masuk dengan akun Google yang sudah terdaftar oleh admin.</p>
+    </section>
+  </main>
+
+  <!-- Shell aplikasi -->
+  <div id="shell" hidden>
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">KKG</div>
+        <div>
+          <div class="brand-title">KKG &amp; KKKS</div>
+          <div class="brand-sub">Tambusai Utara</div>
+        </div>
+      </div>
+      <nav id="menu" class="menu"></nav>
+      <button class="logout" id="btn-keluar" type="button">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5V3h4 M16 17l5-5-5-5 M21 12H9"/></svg>
+        <span>Keluar</span>
+      </button>
+    </aside>
+    <div class="backdrop" id="backdrop" onclick="document.body.classList.remove('nav-buka')"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="btn-menu" type="button" aria-label="Buka menu">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <h2 id="judul-halaman" class="judul-halaman"></h2>
+        <div class="user-chip" id="user-chip"></div>
+      </header>
+      <main id="app" class="content" aria-live="polite"></main>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-judul">
+      <div class="modal-head">
+        <h3 id="modal-judul"></h3>
+        <button class="icon-btn" id="modal-tutup" type="button" aria-label="Tutup">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div id="modal-isi" class="modal-isi"></div>
+    </div>
+  </div>
+
+  <div id="toast-wrap" class="toast-wrap" aria-live="polite"></div>
+
+  <!-- Konfigurasi & skrip (urutan penting: config → api → app) -->
+  <script src="js/config.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
