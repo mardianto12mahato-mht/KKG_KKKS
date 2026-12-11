@@ -209,7 +209,7 @@
       $('#judul-halaman').textContent = def.judul || (menuMeta && menuMeta.label) || '';
       document.title = ($('#judul-halaman').textContent) + ' · KKG & KKKS';
       Shell.gambarMenu();
-      closeNav();
+      if (typeof closeNav === 'function') closeNav();
 
       var skel = setTimeout(function () {
         if (seq === Router.seq) el.innerHTML = '<div class="skeleton-wrap">' + '<div class="skeleton"></div>'.repeat(3) + '</div>';
